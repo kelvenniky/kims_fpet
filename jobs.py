@@ -156,9 +156,17 @@ PHASES['rev-final'] = list(dict.fromkeys(_final))  # drop duplicates, keep order
 # rev-struct-lite) and the unmerged AdaptFormer reference on them, over 3 accounts
 PHASES['rev-struct-rest'] = ([('adaptformer', d, s) for d in STRUCT6 for s in SEEDS] +
                              [(r, d, 2) for r in ['fpet-r2', 'mcpet-r2'] for d in STRUCT6])
+# full VTAB-1k table: AdaptFormer / FPET / MC-FPET (layer 2) on the nine tasks not yet run (the five
+# remaining Natural tasks and the four Specialized), over 6 notebooks (2 per account), each sized to finish
+# in one 11.5 h session. Seed 0 (all19-s0) runs first in every notebook; seeds 1 and 2 follow (all19-s12)
+MISSING9 = ['caltech101', 'oxford_flowers102', 'oxford_iiit_pet', 'svhn', 'sun397', 'patch_camelyon', 'eurosat',
+            'resisc45', 'diabetic_retinopathy']
+PHASES['all19-s0'] = [(r, d, 0) for r in ['adaptformer', 'fpet-r2', 'mcpet-r2'] for d in MISSING9]
+PHASES['all19-s12'] = [(r, d, s) for r in ['adaptformer', 'fpet-r2', 'mcpet-r2'] for d in MISSING9 for s in [1, 2]]
 # phase -> the friends it is balanced over (default: all of them)
 PHASE_FRIENDS = {'rev-week-a': [0, 1], 'rev-week-b': [2, 3], 'rev-day': [0, 1], 'rev-struct-lite': [2, 3],
-                 'rev-day-fix': [0], 'rev-final': list(range(N_FRIENDS)), 'rev-struct-rest': [0, 1, 2]}
+                 'rev-day-fix': [0], 'rev-final': list(range(N_FRIENDS)), 'rev-struct-rest': [0, 1, 2],
+                 'all19-s0': list(range(6)), 'all19-s12': list(range(6))}
 
 # job id ('run/seed<s>/dataset') -> friend; applied after the automatic split
 OVERRIDES = {}
